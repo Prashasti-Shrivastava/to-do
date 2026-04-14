@@ -1,0 +1,73 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: rgb(218, 220, 219);
+}
+input{
+    outline: none;
+}
+
+header{
+    color:lavender;
+    background-color: rgb(67, 67, 138);
+    font-weight: 800;
+    font-size: 2rem;
+    width:100vw;
+    height: 3rem;
+    text-align: center;
+    margin-bottom: 24px;
+}
+#title,#des,#subbtn{
+    padding: 5px 10px;
+    margin:4px;
+    min-width: 400px;
+    margin: 10px 0; 
+}
+#des{
+    height: 70px;
+}
+#subbtn{
+    background-color: rgb(67, 67, 138);
+    color:aliceblue;
+}
+.cardclass{
+    background-color: lavender;
+    padding: 4px 8px;
+    margin:8px;
+    max-width: 600px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    border-left: 5px solid rgb(67, 67, 138); 
+}
+button{
+    margin: 4px;
+     padding: 4px 8px;
+    font-size: 1rem;
+    color:aliceblue;
+    background-color: rgb(67, 67, 138);
+    border: none;
+    border-radius: 4px;
+}
+button:hover, #subbtn:hover{
+    opacity:0.85;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 550px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #title, #des, #subbtn, .cardclass {
+        width: 95vw;     
+        min-width: 0; 
+        margin: 10px 0;  
+        display: block; 
+    }
+}
+

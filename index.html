@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        DO DO LIST
+    </header>
+    <form id="taskForm" onsubmit="addTask(event)">
+    <input type="text" id="title" required placeholder="enter task title"><br>
+    <input type="text" id="des" required placeholder="enter task description here"><br>
+    
+    <p>Priority:</p>
+    
+    <input type="radio" id="high" name="priority" value="high" checked>
+    <label for="high">high</label>
+   
+    
+    <input type="radio" id="mid" name="priority" value="mid">
+    <label for="mid">mid</label>
+    
+    <input type="radio" id="low" name="priority" value="low">
+    <label for="low">low</label>
+    <br><br>
+    <input id="subbtn" type="submit" value="Add Task">
+</form>
+
+
+<div id="taskList"></div>
+    
+</body>
+
+<script>
+   
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+
+renderTasks();
+
+function addTask(event) {
+    event.preventDefault();
+    
+  
+    let title = document.getElementById('title').value;
+    let des = document.querySelector('#des').value;
+    let priority = document.querySelector('input[name="priority"]:checked').value;
+
+   
+    const newTask = { title, des, priority, id: Date.now() };
+    tasks.push(newTask);
+
+   
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    
+    renderTasks();
+    event.target.reset();
+}
+function deleteFunc(idx){
+    tasks.splice(idx,1);
+     localStorage.setItem("tasks", JSON.stringify(tasks));
+    renderTasks();
+}
+function renderTasks() {
+    let taskList = document.querySelector('#taskList');
+    taskList.innerHTML = "";
+
+   
+    tasks.forEach((task,idx) => {
+        let card = document.createElement('div');
+        card.classList.add('cardclass');
+
+        let heading = document.createElement('h2');
+        heading.innerText = task.title;
+
+        let body = document.createElement('p');
+        body.innerText = task.des;
+
+        let btn = document.createElement('button');
+        btn.innerText = task.priority;
+
+        let deleteBtn=document.createElement('button');
+        deleteBtn.style.backgroundColor='red';
+        deleteBtn.style.color='white';
+        deleteBtn.innerHTML='delete task';
+        deleteBtn.onclick= ()=>{
+            deleteFunc(idx);
+        }
+
+        card.appendChild(heading);
+        card.appendChild(body);
+        card.appendChild(btn);
+        card.appendChild(deleteBtn);
+        taskList.appendChild(card);
+        
+    });
+}
+
+</script>
+</html>
